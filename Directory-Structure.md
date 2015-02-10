@@ -1,7 +1,7 @@
 # Directory Structure
 
 The root project directory looks something like this:
-```
+``` bash
   # build system files
   autoconf/
   cmake/
@@ -39,7 +39,7 @@ All of the code that concerns AVR is located in the subdirectory `lib/Target/AVR
 
 An `ls` in this directory will yield something to the effect of:
 
-```
+``` bash
   # Folders
   MCTargetDesc/
   TargetInfo/
