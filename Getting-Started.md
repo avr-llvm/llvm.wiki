@@ -75,7 +75,7 @@ llc program.ll -o program.o -arch=avr -filetype=asm
 
 Alternatively, you can compile a frontend, using AVR-LLVM instead of a stock version of LLVM. However, the frontend will probably require a few (small) changes.
 
-[4ntoine](github.com/4ntoine) maintains a fork of `clang` which works with AVR-LLVM. You can view it [here](github.com/4ntoine/clang.git).
+[4ntoine](https://github.com/4ntoine) maintains a fork of `clang` which works with AVR-LLVM. You can view it [here](https://github.com/4ntoine/clang.git).
 
 Almost mirroring the regular `clang` build instructions (barring a few path changes), you must first put the files in place:
 
