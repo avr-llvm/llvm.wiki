@@ -107,12 +107,12 @@ CMake:
 mkdir build
 cd build/
 
-# generate makefiles for LLVM and clang, making AVR the default target
-cmake -G "Unix Makefiles" -DLLVM_DEFAULT_TARGET_TRIPLE=avr-none ../
+# generate makefiles for LLVM and clang
+cmake -G "Unix Makefiles" ../
 
 # OR, don't compile LLVM for other targets - we only
 # want to use the AVR backend. this saves us compile time.
-cmake -G "Unix Makefiles" -DLLVM_DEFAULT_TARGET_TRIPLE=avr-none -DLLVM_TARGETS_TO_BUILD="AVR" ../
+cmake -G "Unix Makefiles" -DLLVM_TARGETS_TO_BUILD="AVR" ../
 
 # compile LLVM and clang
 make
@@ -127,12 +127,12 @@ make
 mkdir build
 cd build/
 
-# generate makefiles for LLVM and clang, making AVR the default target
+# generate makefiles for LLVM and clang
 ../configure --target=avr-none
 
 # OR, don't compile LLVM for other targets - we only
 # want to use the AVR backend. this saves us compile time.
-../configure --enable-targets=avr --target=avr-none
+../configure --enable-targets=avr
 
 # compile LLVM and clang
 make 
