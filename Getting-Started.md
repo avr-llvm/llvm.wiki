@@ -3,7 +3,7 @@
 
 **Caveat**: Do not trust AVR-LLVM to generate correct, unbroken, and working output files. It is a work in progress, and in using it, it will more than likely bite off your ear. **Be warned**.
 
-**Note**: Bug [#1](../issues/1) causes compilation failure unless optimisations are turned on. The `llc` tool has optimisations on by default, but `clang` does not. Pass the `-O` flag to `clang` in the meantime, until this bug is fixed.
+**Note**: Bug [#15](../issues/15) causes compilation failure unless optimisations are turned on. The `llc` tool has optimisations on by default, but `clang` does not. Pass the `-O` flag to `clang` in the meantime, until this bug is fixed.
 
 ## What does LLVM do?
 
