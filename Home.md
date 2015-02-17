@@ -5,3 +5,4 @@ Pages for Newcomers
 
 Pages for Contributors
   * [Backend Directory Structure](Directory Structure)
+  * [Debugging](Debugging)
