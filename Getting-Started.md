@@ -38,74 +38,48 @@ Of course, if you are reading this, you probably already know all of this.
 
 Once IR is simplified and transformed in the middle end, it is then the back end's job to convert into assembly or machine code. AVR-LLVM simply adds another backend to LLVM - one that can lower IR into assembler code for the AVR architecure. 
 
-## How do I use it?
+## How do I build it?
 
-LLVM understands only LLVM IR. Thus, to use it, you must supply it with LLVM IR.
-
-### Using a frontend like `clang`
-
-You can use various existing frontends in order to generate IR. If you already have LLVM's `clang` C/C++ front end installed, it probably doesn't include the AVR backend.
-
-There are two solutions
-
-#### Generating IR and manually passing it to AVR-LLVM
-
-Because IR is independent of language or CPU, we can use a regular, stock version of `clang` to create it.
-
-For clang, it is possible to output IR as a text file using the following command:
+The first step is to grab the sources.
 
 ``` bash
-# convert program.c into LLVM IR
-clang -S -emit-llvm program.c -o program.ll
-```
-
-We then have an IR file which is semantically equivalent to the original program.
-
-We can then pass this file onto the IR compiler bundled with AVR-LLVM:
-
-``` bash
-# compile program.ll into an AVR ELF object file
-llc program.ll -o program.o -march=avr -filetype=obj
-
-# compile program.ll into a textual AVR assembly file
-llc program.ll -o program.o -march=avr -filetype=asm
-```
-
-**NOTE:** Make sure to use the `llc` executable that you compiled from AVR-LLVM - accidentally using the LLVM install already on your system will cause an "unknown architecture: avr" error.
-
-#### Compiling a front end to use AVR-LLVM
-
-Alternatively, you can compile a frontend, using AVR-LLVM instead of a stock version of LLVM. However, the frontend will probably require a few (small) changes.
-
-We have a `clang` fork which supports AVR, located [here](https://github.com/avr-llvm/clang).
-
-Almost mirroring the regular `clang` build instructions (barring a few path changes), you must first put the files in place:
-
-``` bash
-
-# if you have not yet cloned AVR-LLVM, do so now
+# get a copy of the avr-llvm repository
 git clone https://github.com/avr-llvm/llvm.git
 
-# clone 4ntoine's clang fork into `tools/clang`
-cd llvm/tools
-git clone https://github.com/avr-llvm/clang.git
+```
+
+At this point, you can optionally build `avr-clang` - a port of the LLVM C/C++ compiler for AVR.
+
+To do this, you must clone two repos into the original `llvm` repository.
+
+``` bash
+# first, `cd` into the `llvm` directory.
+cd llvm/
+
+# grab the AVR clang sources and put them in `llvm/tools/clang`.
+cd tools/
+git clone https://github.com/avr-llvm/llvm.git
 cd ../
 
-# clone compiler-rt into `projects/compiler-rt`
+# also grab the LLVM compiler runtime library, a clang dependency.
+# this one goes in `llvm/projects/compiler-rt`.
 cd projects/
 git clone https://github.com/avr-llvm/compiler-rt.git
 cd ../
 
+# now go back out of the cloned `llvm/` directory
+cd ../
 ```
 
-It is possible to compile with CMake or `configure`:
+So long as these repositories exist, they will automatically be built when compiling LLVM.
+
+Note that `tools/clang` and `projects/compiler-rt` are in LLVM's `.gitignore`, so you won't face any versioning troubles in placing them inside the LLVM repository.
+
+There are two different methods for generating GNU Makefiles for LLVM.
 
 CMake:
-
 ``` bash
-
-# don't pollute the source with object files -
-# place all output files in `llvm/build`
+# place all output files in `build/`
 mkdir build
 cd build/
 
@@ -115,29 +89,76 @@ cmake -G "Unix Makefiles" ../
 # OR, don't compile LLVM for other targets - we only
 # want to use the AVR backend. this saves us compile time.
 cmake -G "Unix Makefiles" -DLLVM_TARGETS_TO_BUILD="AVR" ../
-
-# compile LLVM and clang
-make
 ```
 
-`./configure`:
-
+GNU autotools:
 ``` bash
-
-# don't pollute the source with object files -
-# place all output files in `llvm/build`
+# place all output files in `build/`
 mkdir build
 cd build/
 
 # generate makefiles for LLVM and clang
-../configure --target=avr-none
+../configure
 
 # OR, don't compile LLVM for other targets - we only
 # want to use the AVR backend. this saves us compile time.
 ../configure --enable-targets=avr
-
-# compile LLVM and clang
-make 
 ```
 
-The binaries should then be located in `llvm/build/bin/`.
+You can now simply use the generated Makefiles:
+
+``` bash
+make
+```
+
+## How do I use it?
+
+LLVM is primarily a library. However, it does come with several tools.
+
+### Assembling AVR assembly files
+
+LLVM comes with a tool named `llvm-mc` for converting assembly files to machine code.
+
+To assemble `main.s`:
+``` bash
+# assemble `main.s` into `main.o`
+llvm-mc -arch=avr -filetype=obj main.s -o main.o
+```
+
+### Assembling or compiling LLVM IR files
+
+The `llc` tool is used to lower LLVM IR into AVR assembly or machine code.
+
+Given the LLVM IR file `main.ll`:
+``` bash
+# lower `main.ll` into the AVR assembly file `main.s`
+llc main.ll -march=avr -filetype=asm -o main.s
+
+# lower `main.ll` into the AVR ELF object file `main.o`
+llc main.ll -march=avr -filetype=obj -o main.o
+```
+
+### Compile C/C++ sources
+
+If you cloned `clang` and `compiler-rt` in the build process, you should then have
+`clang` and `clang++` in the `bin/` directory. Clang is designed to be compatible
+with GCC, so you should be able to swap invocations of `gcc` and `clang` with `clang`
+and `clang++` respectively.
+
+To compile `main.c`:
+``` bash
+# compile `main.c` into the AVR ELF object file `main.o`
+clang -c --target=avr -O1 main.c -o main.o
+
+# compile `main.c` into the AVR assembly file `main.s`
+clang -c -S --target=avr -O1 main.c -o main.s
+
+# compile `main.c` into the LLVM IR file `main.ll`
+clang -c -S --target=avr -O1 -emit-llvm main.c -o main.ll
+```
+
+### Linking
+
+AVR-LLVM does not currently include a linker. In the meantime, it is possible to use `avr-ld`
+from the AVR-GCC package. If it exists, `clang` will use it automatically if you do not pass
+the `-c` flag.
