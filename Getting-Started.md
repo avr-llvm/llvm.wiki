@@ -65,10 +65,10 @@ We can then pass this file onto the IR compiler bundled with AVR-LLVM:
 
 ``` bash
 # compile program.ll into an AVR ELF object file
-llc program.ll -o program.o -arch=avr -filetype=obj
+llc program.ll -o program.o -march=avr -filetype=obj
 
 # compile program.ll into a textual AVR assembly file
-llc program.ll -o program.o -arch=avr -filetype=asm
+llc program.ll -o program.o -march=avr -filetype=asm
 ```
 
 **NOTE:** Make sure to use the `llc` executable that you compiled from AVR-LLVM - accidentally using the LLVM install already on your system will cause an "unknown architecture: avr" error.
