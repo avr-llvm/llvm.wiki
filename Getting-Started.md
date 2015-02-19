@@ -67,13 +67,19 @@ cd projects/
 git clone https://github.com/avr-llvm/compiler-rt.git
 cd ../
 
+# (optionally) grab the LLVM linker
+# this one goes in `llvm/tools/lld`
+cd tools/
+git clone https://github.com/avr-llvm/lld.git
+cd ../
+
 # now go back out of the cloned `llvm/` directory
 cd ../
 ```
 
 So long as these repositories exist, they will automatically be built when compiling LLVM.
 
-Note that `tools/clang` and `projects/compiler-rt` are in LLVM's `.gitignore`, so you won't face any versioning troubles in placing them inside the LLVM repository.
+Note that `tools/clang`, `projects/compiler-rt` and `tools/lld` are in LLVM's `.gitignore`, so you won't face any versioning troubles in placing them inside the LLVM repository.
 
 There are two different methods for generating GNU Makefiles for LLVM.
 
