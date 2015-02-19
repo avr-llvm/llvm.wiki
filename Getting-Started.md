@@ -58,7 +58,7 @@ cd llvm/
 
 # grab the AVR clang sources and put them in `llvm/tools/clang`.
 cd tools/
-git clone https://github.com/avr-llvm/llvm.git
+git clone https://github.com/avr-llvm/clang.git
 cd ../
 
 # also grab the LLVM compiler runtime library, a clang dependency.
