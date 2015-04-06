@@ -3,8 +3,6 @@
 
 **Caveat**: Do not trust AVR-LLVM to generate correct, unbroken, and working output files. It is a work in progress, and in using it, it will more than likely bite off your ear. **Be warned**.
 
-**Note**: Bug [#15](../issues/15) causes compilation failure unless optimisations are turned on. The `llc` tool has optimisations on by default, but `clang` does not. Pass the `-O` flag to `clang` in the meantime, until this bug is fixed.
-
 ## What does LLVM do?
 
 LLVM is a compiler middle end and backend.
@@ -154,13 +152,13 @@ and `clang++` respectively.
 To compile `main.c`:
 ``` bash
 # compile `main.c` into the AVR ELF object file `main.o`
-clang -c --target=avr -O1 main.c -o main.o
+clang -c --target=avr main.c -o main.o
 
 # compile `main.c` into the AVR assembly file `main.s`
-clang -c -S --target=avr -O1 main.c -o main.s
+clang -c -S --target=avr main.c -o main.s
 
 # compile `main.c` into the LLVM IR file `main.ll`
-clang -c -S --target=avr -O1 -emit-llvm main.c -o main.ll
+clang -c -S --target=avr -emit-llvm main.c -o main.ll
 ```
 
 ### Linking
