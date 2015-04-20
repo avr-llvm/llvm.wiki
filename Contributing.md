@@ -9,3 +9,6 @@ Please prefix all commit messages with `[AVR]`. This makes the logs much easier 
 
 ## Pull requests
 Group related changes into single commits. It is possible to merge multiple commits into one with the `git rebase` command - see [this guide](https://help.github.com/articles/about-git-rebase) for a tutorial. If this is unknown to you, don't fret, as I have no problem with manually squashing the commits for you.
+
+## Resources
+The Atmel AVR instruction set manual can be found [here](http://www.atmel.com/images/atmel-0856-avr-instruction-set-manual.pdf).
