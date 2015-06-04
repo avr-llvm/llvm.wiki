@@ -65,12 +65,6 @@ cd projects/
 git clone https://github.com/avr-llvm/compiler-rt.git
 cd ../
 
-# (optionally) grab the LLVM linker
-# this one goes in `llvm/tools/lld`
-cd tools/
-git clone https://github.com/avr-llvm/lld.git
-cd ../
-
 # now go back out of the cloned `llvm/` directory
 cd ../
 ```
