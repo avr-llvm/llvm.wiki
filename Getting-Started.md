@@ -146,13 +146,13 @@ and `clang++` respectively.
 To compile `main.c`:
 ``` bash
 # compile `main.c` into the AVR ELF object file `main.o`
-clang -c --target=avr main.c -o main.o
+clang -c --target=avr main.c -o main.o -mmcu=atmega328p
 
 # compile `main.c` into the AVR assembly file `main.s`
-clang -c -S --target=avr main.c -o main.s
+clang -c -S --target=avr main.c -o main.s -mmcu=atmega328p
 
 # compile `main.c` into the LLVM IR file `main.ll`
-clang -c -S --target=avr -emit-llvm main.c -o main.ll
+clang -c -S --target=avr -emit-llvm main.c -o main.ll -mmcu=atmega328p
 ```
 
 ### Linking
