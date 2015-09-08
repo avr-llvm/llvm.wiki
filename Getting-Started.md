@@ -18,7 +18,7 @@ A compiler can usually be generalised into three stages:
                                         |-------------|
 ```
 
-The front end parses a specific programming language. For one end to interface with another, they must use a common language. A naive way of implementing this would be to write a middle end and a backend for each front end, i.e programming language. Concretely, the C++ parser gives parsed C++ code to the middle end, when then optimises it into simpler, faster C++, and the backend then converts it to machine code.
+The front end parses a specific programming language. For one end to interface with another, they must use a common language. A naive way of implementing this would be to write a middle end and a backend for each front end, i.e programming language. Concretely, the C++ parser gives parsed C++ code to the middle end, which then optimises it into simpler, faster C++, and the backend then converts it to machine code.
 
 This does not scale well. Rewriiting two thirds of the code for each source language would be a nightmare - imagine GCC, with the dozen or so programming languages it supports - that's the bulk of the code duplicated 12 times!
 
