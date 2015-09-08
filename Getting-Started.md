@@ -140,7 +140,7 @@ llc main.ll -march=avr -filetype=obj -o main.o
 
 If you cloned `clang` and `compiler-rt` in the build process, you should then have
 `clang` and `clang++` in the `bin/` directory. Clang is designed to be compatible
-with GCC, so you should be able to swap invocations of `gcc` and `clang` with `clang`
+with GCC, so you should be able to swap invocations of `gcc` and `g++` with `clang`
 and `clang++` respectively.
 
 To compile `main.c`:
