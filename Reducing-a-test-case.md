@@ -32,13 +32,13 @@ bugpoint $1 -compile-custom -compile-command ./repro.sh
 
 set -eux
 
-! llc -march=avr -mcpu=atmega328p -filetype=obj 2>&1 | grep 'SrcReg and DstReg cannot be the same'
+! llc -march=avr -mcpu=atmega328p -filetype=obj $1 2>&1 | grep 'SrcReg and DstReg cannot be the same'
 ```
 
 Validate your reproduction script; making sure it says `INTERESTING`:
 
 ```
-./repro.sh < reproduction.ll && echo "NON-INTERESTING" || echo "INTERESTING"
+./repro.sh reproduction.ll && echo "NON-INTERESTING" || echo "INTERESTING"
 ```
 
 Next, run `bugpoint`. This can take a while. When it is done, it will tell you where it wrote the output:
