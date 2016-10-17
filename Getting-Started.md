@@ -73,9 +73,8 @@ So long as these repositories exist, they will automatically be built when compi
 
 Note that `tools/clang`, `projects/compiler-rt` and `tools/lld` are in LLVM's `.gitignore`, so you won't face any versioning troubles in placing them inside the LLVM repository.
 
-There are two different methods for generating GNU Makefiles for LLVM.
+Now generate GNU Makefiles for LLVM, using CMake:
 
-CMake:
 ``` bash
 # place all output files in `build/`
 mkdir build
@@ -87,20 +86,6 @@ cmake -G "Unix Makefiles" ../
 # OR, don't compile LLVM for other targets - we only
 # want to use the AVR backend. this saves us compile time.
 cmake -G "Unix Makefiles" -DLLVM_TARGETS_TO_BUILD="AVR" ../
-```
-
-GNU autotools:
-``` bash
-# place all output files in `build/`
-mkdir build
-cd build/
-
-# generate makefiles for LLVM and clang
-../configure
-
-# OR, don't compile LLVM for other targets - we only
-# want to use the AVR backend. this saves us compile time.
-../configure --enable-targets=avr
 ```
 
 You can now simply use the generated Makefiles:
