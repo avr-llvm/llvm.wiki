@@ -1,3 +1,8 @@
+# NOTE
+
+This backend has been completely merged into LLVM master. Please do not use this repository, use upstream LLVM instead.
+
+**This repository is not kept up to date!**
 
 # Getting started with AVR-LLVM
 
